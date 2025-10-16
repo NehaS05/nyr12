@@ -1,0 +1,562 @@
+/* Multiselect Dropdown Styles */
+.multiselect-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.multiselect-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.multiselect-input:hover {
+  border-color: #cbd5e0;
+}
+
+.multiselect-input:focus-within {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.multiselect-text {
+  color: #4a5568;
+  font-size: 14px;
+  flex: 1;
+  text-align: left;
+}
+
+.multiselect-arrow {
+  color: #718096;
+  transition: transform 0.2s ease;
+  font-size: 20px;
+}
+
+.multiselect-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.multiselect-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.multiselect-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.multiselect-option:last-child {
+  border-bottom: none;
+}
+
+.multiselect-option:hover {
+  background-color: #f7fafc;
+}
+
+.multiselect-checkbox {
+  margin-right: 12px;
+  width: 16px;
+  height: 16px;
+  accent-color: #3182ce;
+  cursor: pointer;
+}
+
+.multiselect-option-text {
+  color: #2d3748;
+  font-size: 14px;
+  flex: 1;
+}
+
+/* Custom scrollbar for dropdown */
+.multiselect-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.multiselect-options::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.multiselect-options::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.multiselect-options::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus states for accessibility */
+.multiselect-checkbox:focus {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+}
+
+.multiselect-option:focus-within {
+  background-color: #edf2f7;
+}
+
+/* Product Multiselect Dropdown Styles */
+.product-multiselect-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.product-multiselect-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 38.4px;
+  height: 38.4px;
+}
+
+.product-multiselect-input:hover {
+  border-color: #cbd5e0;
+}
+
+.product-multiselect-input:focus-within {
+  border-color: #02C3B4;
+  box-shadow: 0 0 0 3px rgba(2, 195, 180, 0.1);
+}
+
+.product-multiselect-text {
+  color: #4a5568;
+  font-size: 14px;
+  flex: 1;
+  text-align: left;
+}
+
+.product-multiselect-arrow {
+  color: #000000;
+  transition: transform 0.2s ease;
+  font-size: 20px;
+}
+
+.product-multiselect-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.product-multiselect-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.product-multiselect-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.product-multiselect-option:last-child {
+  border-bottom: none;
+}
+
+.product-multiselect-option:hover {
+  background-color: #f7fafc;
+}
+
+.product-multiselect-checkbox {
+  margin-right: 12px;
+  width: 16px;
+  height: 16px;
+  accent-color: #02C3B4;
+  cursor: pointer;
+}
+
+.product-multiselect-option-text {
+  color: #2d3748;
+  font-size: 14px;
+  flex: 1;
+}
+
+/* Custom scrollbar for product dropdown */
+.product-multiselect-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.product-multiselect-options::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.product-multiselect-options::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.product-multiselect-options::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus states for accessibility */
+.product-multiselect-checkbox:focus {
+  outline: 2px solid #02C3B4;
+  outline-offset: 2px;
+}
+
+.product-multiselect-option:focus-within {
+  background-color: #edf2f7;
+}
+
+/* Variation Table Styles */
+.variation-section {
+  margin: 24px 0;
+}
+
+.variation-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.variation-table-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.variation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.variation-table thead {
+  background-color: #f3f1fd;
+}
+
+.variation-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #4a5568;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.variation-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f7fafc;
+  color: #2d3748;
+  vertical-align: middle;
+}
+
+.variation-table tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.variation-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.quantity-input {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.quantity-input:disabled {
+  background-color: #f7fafc;
+  color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.btn-add {
+  background-color: #B4FFF9;
+  color: #000000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 60px;
+  border: 1px solid #02C3B4;
+}
+
+.btn-add:hover:not(:disabled) {
+  background-color: #02C3B4;
+  transform: translateY(-1px);
+}
+
+.btn-add:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-add:disabled {
+  background-color: #cbd5e0;
+  color: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .variation-table-container {
+    overflow-x: auto;
+  }
+  
+  .variation-table {
+    min-width: 600px;
+  }
+  
+  .variation-table th,
+  .variation-table td {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .quantity-input {
+    width: 60px;
+    padding: 4px 6px;
+  }
+  
+  .btn-add {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: 50px;
+  }
+}
+
+/* Selected Product Table Styles */
+.selected-section {
+  margin: 24px 0;
+}
+
+.selected-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.selected-table-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.selected-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.selected-table thead {
+  background-color: #f3f1fd;
+}
+
+.selected-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #4a5568;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selected-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f7fafc;
+  color: #2d3748;
+  vertical-align: middle;
+}
+
+.selected-table tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.selected-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.btn-remove {
+  background-color: #e53e3e;
+  color: #ffffff;
+  border: none;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+}
+
+.btn-remove:hover {
+  background-color: #c53030;
+  transform: translateY(-1px);
+}
+
+.btn-remove:active {
+  transform: translateY(0);
+}
+
+.btn-remove mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive selected table */
+@media (max-width: 768px) {
+  .selected-table-container {
+    overflow-x: auto;
+  }
+  
+  .selected-table {
+    min-width: 500px;
+  }
+  
+  .selected-table th,
+  .selected-table td {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .btn-remove {
+    padding: 6px;
+    min-width: 32px;
+    height: 32px;
+  }
+  
+  .btn-remove mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Status Badge Styles */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-icon {
+  font-size: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  line-height: 1;
+}
+
+/* Status-specific styles matching the image */
+.status-delivered {
+  background-color: #02C3B4;
+  color: #ffffff;
+  border-color: #02C3B4;
+}
+
+.status-in-transit {
+  background-color: #FF8C00;
+  color: #ffffff;
+  border-color: #FF8C00;
+}
+
+.status-follow-up {
+  background-color: #87CEEB;
+  color: #000000;
+  border-color: #87CEEB;
+}
+
+.status-follow-up-completed {
+  background-color: #87CEEB;
+  color: #000000;
+  border-color: #87CEEB;
+}
+
+.status-driver-assigned {
+  background-color: #4169E1;
+  color: #ffffff;
+  border-color: #4169E1;
+}
+
+.status-default {
+  background-color: #E2E8F0;
+  color: #4A5568;
+  border-color: #E2E8F0;
+}
+
+/* Responsive status badges */
+@media (max-width: 768px) {
+  .status-badge {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  
+  .status-icon {
+    font-size: 12px !important;
+    width: 12px !important;
+    height: 12px !important;
+  }
+}

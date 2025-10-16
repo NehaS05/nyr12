@@ -1,0 +1,273 @@
+<div class="page-layout">
+    <app-sidebar></app-sidebar>
+    <div class="main-content">
+        <app-header></app-header>
+        <div class="content">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a class="breadcrumb-item hover:text-blue-600 cursor-pointer active">
+                    Routes
+                </a>
+                <mat-icon class="breadcrumb-separator text-gray-400">chevron_right</mat-icon>
+
+                <a class="breadcrumb-item hover:text-blue-600 cursor-pointer active">
+                    Details
+                </a>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Route Details</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-container">
+
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary mr-15 viewIcon" title="View" (click)="openRouteDetail()">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <!-- <button class="btn btn-primary mr-15"><mat-icon class="breadcrumb-separator">eye</mat-icon></button> -->
+                    <button class="btn btn-primary mr-15" (click)="openApprovalModal()">Approve Route</button>
+                    <button class="btn btn-primary" (click)="openLocationModal()">Add Location Address</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table mat-table [dataSource]="dataSource" matSort class="customer-table">
+                    <ng-container matColumnDef="stop">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>STOP</th>
+                        <td mat-cell *matCellDef="let route">{{route.stop}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="deliveryDate">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>DELIVERY DATE</th>
+                        <td mat-cell *matCellDef="let route">{{route.deliveryDate}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="location">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>LOCATION</th>
+                        <td mat-cell *matCellDef="let route">{{route.location}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="inventoryItem">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>INVENTORY ITEM</th>
+                        <td mat-cell *matCellDef="let route">
+                            <a (click)="openInventoryModal(route)" class="inventory-link">{{route.inventoryItem}}</a>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="shippingItem">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>SHIPPING ITEM</th>
+                        <td mat-cell *matCellDef="let route">
+                            <a (click)="openShippingModal(route)" class="shipping-link">{{route.shippingItem}}</a>
+                        </td>
+                    </ng-container>
+
+                    <!-- Actions Column -->
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef>ACTION</th>
+                        <td mat-cell *matCellDef="let route">
+                            <div class="action-buttons">
+                                <button class="action-btn delete" title="Delete">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+
+                <!-- Paginator -->
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons class="table-paginator">
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Dialog -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+
+        <div class="modal-content">
+            <div class="modal-table-container">
+                <table mat-table [dataSource]="productDetails" class="product-table">
+                    <ng-container matColumnDef="productName">
+                        <th mat-header-cell *matHeaderCellDef>PRODUCT NAME</th>
+                        <td mat-cell *matCellDef="let product">{{product.productName}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="skuCode">
+                        <th mat-header-cell *matHeaderCellDef>SKU/CODE</th>
+                        <td mat-cell *matCellDef="let product">{{product.skuCode}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="size">
+                        <th mat-header-cell *matHeaderCellDef>SIZE</th>
+                        <td mat-cell *matCellDef="let product">{{product.size}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="side">
+                        <th mat-header-cell *matHeaderCellDef>SIDE</th>
+                        <td mat-cell *matCellDef="let product">{{product.side}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="colour">
+                        <th mat-header-cell *matHeaderCellDef>COLOUR</th>
+                        <td mat-cell *matCellDef="let product">{{product.colour}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="quantity">
+                        <th mat-header-cell *matHeaderCellDef>QUANTITY</th>
+                        <td mat-cell *matCellDef="let product">{{product.quantity}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="inStock" *ngIf="this.modalTitle != 'Inventory Items'">
+                        <th mat-header-cell *matHeaderCellDef>IN STOCK</th>
+                        <td mat-cell *matCellDef="let product">{{product.inStock}}</td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="productDisplayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: productDisplayedColumns;"></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="close-btn" (click)="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Location Address Modal Dialog -->
+<div class="modal-overlay" *ngIf="showLocationModal" (click)="closeLocationModal()">
+    <div class="location-modal-dialog" (click)="$event.stopPropagation()">
+        <div class="location-modal-header">
+            <div class="header-column" (click)="toggleSelectAll()">
+                <mat-icon class="checkbox-icon" [class.checked]="allSelected">
+                    {{allSelected ? 'check_box' : 'check_box_outline_blank'}}
+                </mat-icon>
+                <span class="header-text">CUSTOMER NAME</span>
+            </div>
+            <div class="header-column">
+                <span class="header-text">STATUS</span>
+            </div>
+        </div>
+
+        <div class="location-modal-content">
+            <div class="customer-list">
+                <div class="customer-item" *ngFor="let customer of customers"
+                    (click)="toggleCustomerSelection(customer)">
+                    <div class="customer-name-column">
+                        <mat-icon class="checkbox-icon" [class.checked]="customer.selected">
+                            {{customer.selected ? 'check_box' : 'check_box_outline_blank'}}
+                        </mat-icon>
+                        <span class="customer-name">{{customer.name}}</span>
+                    </div>
+                    <div class="customer-status-column">
+                        <span class="status-badge" [class.ready-to-ship]="customer.status === 'Ready To Ship'"
+                            [class.follow-up]="customer.status === 'Follow up'">
+                            {{customer.status}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="location-modal-footer">
+            <button class="create-btn" (click)="createLocation()">Create</button>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Confirmation Modal Dialog -->
+<div class="modal-overlay" *ngIf="showApprovalModal" (click)="closeApprovalModal()">
+    <div class="approval-modal-dialog" (click)="$event.stopPropagation()">
+        <div class="approval-modal-content">
+            <div class="approval-icon-container">
+                <div class="approval-icon">
+                    <mat-icon class="checkmark-icon">check</mat-icon>
+                </div>
+            </div>
+
+            <div class="approval-question">
+                <h3>Do You Want to Approve This Route ?</h3>
+            </div>
+
+            <div class="approval-buttons">
+                <button class="approve-btn" (click)="approveRoute()">Yes</button>
+                <button class="reject-btn" (click)="rejectApproval()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Route Detail Modal -->
+<div class="modal-overlay" id="distance" *ngIf="showRouteDetail" (click)="closeRouteDetail()">
+    <div class="route-modal" (click)="$event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="route-modal-header">
+            <h3>ROUTE DETAIL</h3>
+            <button class="distanceclose-btn" (click)="closeRouteDetail()">✕</button>
+        </div>
+
+        <!-- Body -->
+        <div class="route-modal-body">
+            <div class="route-steps">
+
+                <!-- Step 1 -->
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <div class="step-info">
+                        <h4>STOP 1</h4>
+                        <p>Howard University</p>
+                        <p>ETA 10:00 AM</p>
+                    </div>
+                    <span class="distance-tag">13 Miles</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-info">
+                        <h4>STOP 2</h4>
+                        <p>Bryant Street</p>
+                        <p>ETA 10:30 AM</p>
+                    </div>
+                    <span class="distance-tag">07 Miles</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-info">
+                        <h4>STOP 3</h4>
+                        <p>District Vet</p>
+                        <p>ETA 11:40 AM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="route-stats">
+                <div class="stat-card">
+                    <h5>TOTAL STOP</h5>
+                    <p>3</p>
+                </div>
+                <div class="stat-card">
+                    <h5>TOTAL DISTANCE</h5>
+                    <p>20 Miles</p>
+                </div>
+                <div class="stat-card">
+                    <h5>TOTAL TIME (ETA)</h5>
+                    <p>1.5 Hrs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

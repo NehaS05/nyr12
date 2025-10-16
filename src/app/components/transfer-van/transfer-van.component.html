@@ -1,0 +1,188 @@
+<div class="page-layout">
+    <app-sidebar></app-sidebar>
+    <div class="main-content">
+        <app-header></app-header>
+        <div class="content">
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb flex items-center space-x-2 text-gray-600">
+                <a class="breadcrumb-item hover:text-blue-600 cursor-pointer active">
+                    Inventory
+                </a>
+                <mat-icon class="breadcrumb-separator text-gray-400">chevron_right</mat-icon>
+
+                <a class="breadcrumb-item hover:text-blue-600 cursor-pointer active">
+                    Vans
+                </a>
+                <mat-icon class="breadcrumb-separator text-gray-400">chevron_right</mat-icon>
+
+                <span class="breadcrumb-item text-gray-800 font-semibold active">
+                    Transfer To Van
+                </span>
+            </div>
+
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Transfer To Van</h1>
+
+            </div>
+
+            <div class="table-container">
+                <form [formGroup]="vanForm" class="user-form" (ngSubmit)="onSubmit()">
+                    <div class="form-row">
+                        <div class="radio-group" style="margin-bottom: 20px;">
+                            <label class="radio-option mr-15">
+                                <input type="radio" name="transferType" value="scan"
+                                    [(ngModel)]="selectedTransferOption" [ngModelOptions]="{standalone: true}" (change)="onTransferChange($event)"
+                                    class="radio-input mr-2">
+                                <span class="radio-label">Scan</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="transferType" value="manual"
+                                    (change)="onTransferChange($event)" [(ngModel)]="selectedTransferOption" [ngModelOptions]="{standalone: true}"
+                                    class="radio-input mr-2">
+                                <span class="radio-label">Manual</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Van</label>
+                            <div class="custom-select-container">
+                                <div class="search-wrapper">
+                                    <mat-icon class="search-icon">search</mat-icon>
+                                    <input type="text" 
+                                           class="search-input" 
+                                           [(ngModel)]="vanSearchTerm" 
+                                           [ngModelOptions]="{standalone: true}"
+                                           placeholder="Search and select van..."
+                                           (focus)="showVanDropdown = true"
+                                           (blur)="hideVanDropdown()"
+                                           (input)="filterVans()">
+                                    <button type="button" 
+                                            class="clear-button" 
+                                            *ngIf="selectedVan"
+                                            (click)="clearVan()"
+                                            title="Clear selection">
+                                        <mat-icon>close</mat-icon>
+                                    </button>
+                                </div>
+                                <div class="dropdown-list" *ngIf="showVanDropdown && getFilteredVans().length > 0">
+                                    <div class="dropdown-item" 
+                                         *ngFor="let van of getFilteredVans()"
+                                         (mousedown)="selectVan(van)"
+                                         [class.selected]="selectedVan?.value === van.value">
+                                        {{van.name}}
+                                    </div>
+                                </div>
+                                <div class="dropdown-list" *ngIf="showVanDropdown && getFilteredVans().length === 0">
+                                    <div class="dropdown-item no-results">No vans found</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" *ngIf="selectedTransferOption == 'manual'">
+                            <label>Select Product</label>
+                            <div class="custom-select-container">
+                                <div class="search-wrapper">
+                                    <mat-icon class="search-icon">search</mat-icon>
+                                    <input type="text" 
+                                           class="search-input" 
+                                           [(ngModel)]="productSearchTerm" 
+                                           [ngModelOptions]="{standalone: true}"
+                                           placeholder="Search and select product..."
+                                           (focus)="showProductDropdown = true"
+                                           (blur)="hideProductDropdown()"
+                                           (input)="filterProducts()">
+                                    <button type="button" 
+                                            class="clear-button" 
+                                            *ngIf="selectedProduct"
+                                            (click)="clearProduct()"
+                                            title="Clear selection">
+                                        <mat-icon>close</mat-icon>
+                                    </button>
+                                </div>
+                                <div class="dropdown-list" *ngIf="showProductDropdown && getFilteredProducts().length > 0">
+                                    <div class="dropdown-item" 
+                                         *ngFor="let product of getFilteredProducts()"
+                                         (mousedown)="selectProduct(product)"
+                                         [class.selected]="selectedProduct?.value === product.value">
+                                        {{product.name}}
+                                    </div>
+                                </div>
+                                <div class="dropdown-list" *ngIf="showProductDropdown && getFilteredProducts().length === 0">
+                                    <div class="dropdown-item no-results">No products found</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" *ngIf="selectedTransferOption == 'scan'">
+                            <div style="flex:1;">
+                                <label>Start Scanning Products</label>
+                                <div
+                                    style="border:1.5px dashed #d1d5db; border-radius:12px; min-height:160px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:8px;">
+                                    <button type="button" (click)="openScanPopup()"
+                                        style="background:none; border:none; display:flex; flex-direction:column; align-items:center; color:#02C3B4; cursor:pointer;">
+                                        <mat-icon
+                                            style="font-size:36px; width: auto; height: auto;">cloud_upload</mat-icon>
+                                        <span>Browse</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="justify-content: flex-end;" *ngIf="selectedTransferOption == 'manual'">
+                        <button type="reset" class="btn btn-outline">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop" *ngIf="showScanPopup">
+    <div class="modal-success" style="max-width:900px; width:90%;">
+        <div style="overflow:auto;">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr style="background:#f3f4f6; text-align:left;">
+                        <th style="padding:12px; width:60px;">#</th>
+                        <th style="padding:12px;">Product Name</th>
+                        <th style="padding:12px;">SKU/CODE</th>
+                        <th style="padding:12px; width:80px; text-align:center;">ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of scannedItems; let i = index" style="border-top:1px solid #e5e7eb; text-align: left;">
+                        <td style="padding:16px;">{{ (i + 1) < 10 ? '0' + (i + 1) : (i + 1) }}</td>
+                        <td style="padding:16px;">{{ item.productName }}</td>
+                        <td style="padding:16px;">{{ item.sku }}</td>
+                        <td style="padding:16px; text-align:center;">
+                            <button type="button" (click)="removeScannedItem(i)" class="btn" style="padding:6px 10px;">
+                                <mat-icon style="color:#ef4444;">delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 0; border-top:1px solid #e5e7eb; text-align: left;">
+            <label>Manual adjustment</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button type="button" class="btn btn-outline adjustmentBtn" (click)="decrementAdjustment()">-</button>
+                <span>{{ manualAdjustmentCount }}</span>
+                <button type="button" class="btn btn-outline adjustmentPlusBtn" (click)="incrementAdjustment()">+</button>
+            </div>
+        </div>
+        <div style="padding-bottom:16px; text-align: left;" class="form-group">
+            <label style="display:block; margin-bottom:8px;">Reason</label>
+            <input type="text" class="form-control" placeholder="Write Reason" [(ngModel)]="scanReason" [ngModelOptions]="{standalone: true}" />
+        </div>
+        <div class="form-actions" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" (click)="closeScanPopup()">Done Scanning</button>
+        </div>
+    </div>
+</div>
